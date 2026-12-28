@@ -51,4 +51,24 @@
   };
   header.addEventListener('pointerup', release);
   header.addEventListener('pointercancel', release);
+
+  const pals = drawer.querySelectorAll('.pal');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const watcher = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) e.target.classList.add('up');
+  }, { root: drawer.querySelector('.scroll') });
+  pals.forEach(pal => {
+    watcher.observe(pal);
+    pal.addEventListener('click', () => {
+      if (still.matches) return;
+      const spin = Math.random() < .3 ? 360 : 0;
+      pal.animate([
+        { transform: 'scale(1.18, .78)', offset: .14 },
+        { transform: `translateY(-2.2rem) rotate(${spin / 2 - 6}deg) scale(.94, 1.08)`, offset: .45 },
+        { transform: `rotate(${spin}deg) scale(1.14, .84)`, offset: .78 },
+        { transform: `rotate(${spin}deg)` },
+      ], { duration: 620, easing: 'ease-out' });
+    });
+  });
+  drawer.addEventListener('close', () => pals.forEach(pal => pal.classList.remove('up')));
 })();

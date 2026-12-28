@@ -77,11 +77,17 @@
   .drawer .scroll a { white-space: normal; text-decoration-color: #8fc7a8; }
   .drawer .scroll p, .drawer dd { max-width: 34em; font: 600 1.0625rem/1.45 Nunito, system-ui, sans-serif; text-wrap: pretty; }
   .drawer .scroll .role { margin-top: .2rem; color: #b4d6c4; }
-  .drawer ul { list-style: none; display: grid; gap: 1.1rem; margin-top: 1.1rem; }
+  .drawer ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.1rem 2rem; margin-top: 1.1rem; }
   .drawer li p { margin-top: .1rem; }
   .drawer dl { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.5rem; align-items: baseline; margin-top: 1.1rem; }
   .drawer dt { font-size: 1.1875rem; }
-  .drawer section > h3 + p:not(.role) { margin-top: .5rem; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .pal { flex: none; width: 6.5rem; height: 6.5rem; margin: -2.5rem 0 -.25rem; cursor: pointer; transform: scale(0); transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
+  .pal.up { transform: none; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) .12s; }
+  .pal i { display: block; width: 100%; height: 100%; background: url(pals.webp) calc(var(--n) * 100% / 3) 0 / 400% 100% no-repeat; transform-origin: 50% 100%; }
+  .pal.up i { animation: sway 1.2s step-end infinite; }
+  @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 25% { transform: none; } 50% { transform: rotate(2.5deg) scaleY(.98); } 75% { transform: rotate(.5deg); } }
+  @media (prefers-reduced-motion: reduce) { .pal, .pal.up { transform: none; transition: none; cursor: auto; } .pal.up i { animation: none; } }
   @media (max-aspect-ratio: 23/20) {
     .drawer { --off: translateY(102%); inset: auto 0 0 0; width: 100%; height: auto; max-height: 80vh; max-height: 80svh; border-radius: 2rem 2rem 0 0; }
     .drawer header { position: relative; padding-top: 2.25rem; touch-action: none; cursor: grab; }
@@ -124,107 +130,98 @@
       <ul>
         <li>
           <h4><a href="https://www.joinnova.global/" target="_blank" rel="noopener">Nova+</a></h4>
-          <p>The website for a wallet and card company, in English, French and Spanish, with card applications and checkout.</p>
+          <p>Wallet and card website in three languages, with checkout.</p>
         </li>
         <li>
           <h4>Nova Ops</h4>
-          <p>The internal back office that tracks Nova+ referral rewards, from the first check to the approved payout.</p>
+          <p>Internal tool that tracks referral rewards.</p>
         </li>
         <li>
           <h4><a href="https://pmeavocats.com/" target="_blank" rel="noopener">PME Avocats</a></h4>
-          <p>A French and English website for a business law firm in Quebec, on Shopify.</p>
+          <p>Shopify site for a Quebec law firm, in French and English.</p>
         </li>
         <li>
           <h4>Protection Facile</h4>
-          <p>A landing page in French for a free webinar on protecting your assets. Signing up starts a GoHighLevel workflow that sends each person timed email and SMS alerts.</p>
+          <p>Webinar page with email and SMS alerts through GoHighLevel.</p>
         </li>
       </ul>
     </section>
     <section>
-      <h3>Sea Ventures</h3>
-      <p class="role">Frontend developer</p>
+      <div class="top"><div><h3>Sea Ventures</h3><p class="role">Frontend developer</p></div><span class="pal" style="--n:0" aria-hidden="true"><i></i></span></div>
       <ul>
         <li>
           <h4>J.Keydge</h4>
-          <p>A headless Shopify store for jackets and apparel, with customer accounts and wholesale-only ordering at custom prices.</p>
+          <p>Headless Shopify store with wholesale pricing.</p>
         </li>
         <li>
           <h4>Camboticket app</h4>
-          <p>Mobile booking, checkout, notifications and activity search.</p>
+          <p>Mobile booking and checkout.</p>
         </li>
       </ul>
     </section>
     <section>
-      <h3>Wonderpass</h3>
-      <p class="role">Frontend developer</p>
+      <div class="top"><div><h3>Wonderpass</h3><p class="role">Frontend developer</p></div><span class="pal" style="--n:1" aria-hidden="true"><i></i></span></div>
       <ul>
         <li>
           <h4>Go.Ticket and Go.Cinema</h4>
-          <p>Ticket and cinema booking that runs inside the Wing, Bakong, U-Pay and Phillip apps. The cinema one was made with Legend Cinema and Prime Cinema.</p>
+          <p>Booking inside the Wing, Bakong, U-Pay and Phillip apps.</p>
         </li>
         <li>
           <h4>Go.Transport</h4>
-          <p>Booking and travel passes as a mini app inside bank apps such as Wing.</p>
+          <p>Travel booking inside bank apps such as Wing.</p>
         </li>
         <li>
           <h4>Cigardash</h4>
-          <p>A complete online cigar store, from picking a product to checkout.</p>
+          <p>Online cigar store, from browsing to checkout.</p>
         </li>
         <li>
           <h4>Live.</h4>
-          <p>I helped redesign the event details and checkout pages.</p>
+          <p>Helped redesign the event and checkout pages.</p>
         </li>
       </ul>
     </section>
     <section>
-      <h3>International University</h3>
-      <p class="role">Full-stack developer</p>
+      <div class="top"><div><h3>International University</h3><p class="role">Full-stack developer</p></div></div>
       <ul>
         <li>
           <h4>IU app</h4>
-          <p>A mobile app where students request leave, pay tuition with ABA and get notifications. I built all of it, front to back.</p>
+          <p>Leave requests, tuition payments and notifications. I built all of it.</p>
         </li>
       </ul>
     </section>
     <section>
-      <h3>My own projects</h3>
+      <div class="top"><div><h3>My own projects</h3></div><span class="pal" style="--n:2" aria-hidden="true"><i></i></span></div>
       <ul>
         <li>
           <h4><a href="https://github.com/rithsombo/skincare-shop" target="_blank" rel="noopener">Skincare shop</a></h4>
-          <p>An online store with products, collections and a cart.</p>
-        </li>
-        <li>
-          <h4><a href="https://github.com/rithsombo/skincare-shop-portal" target="_blank" rel="noopener">Skincare shop portal</a></h4>
-          <p>The admin side of that shop: products, collections, photos and team invites.</p>
+          <p>Online store, plus its <a href="https://github.com/rithsombo/skincare-shop-portal" target="_blank" rel="noopener">admin portal</a>.</p>
         </li>
         <li>
           <h4><a href="https://github.com/rithsombo/small-parking-system" target="_blank" rel="noopener">Parking system</a></h4>
-          <p>Checks vehicles in and out, with tickets, slots and penalties.</p>
+          <p>Vehicle check-in, tickets and penalties.</p>
         </li>
       </ul>
     </section>
     <section>
-      <h3>What I build with</h3>
+      <div class="top"><div><h3>What I build with</h3></div></div>
       <dl>
-        <dt>Web</dt><dd>TypeScript, React, Next.js, Vue, Remix, Tailwind CSS, shadcn/ui, Motion</dd>
+        <dt>Web</dt><dd>TypeScript, React, Next.js, Vue, Tailwind CSS, Shopify</dd>
         <dt>Mobile</dt><dd>React Native, Expo, Flutter</dd>
-        <dt>State</dt><dd>TanStack Query, SWR, Zustand, Redux, Pinia, Zod</dd>
-        <dt>Back end</dt><dd>Laravel, PHP, .NET, Express, Python, Flask</dd>
-        <dt>Data</dt><dd>PostgreSQL, MySQL, SQL Server, MongoDB, Supabase, Convex, Prisma, Drizzle</dd>
-        <dt>Shipping</dt><dd>Shopify, Vercel, Netlify, Sentry, Google Analytics, Meta Pixel</dd>
+        <dt>Back end</dt><dd>Laravel, .NET, Express, Python</dd>
+        <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Supabase, Convex</dd>
         <dt>AI</dt><dd>Claude, Codex, Pi</dd>
       </dl>
     </section>
     <section>
-      <h3>School</h3>
+      <div class="top"><div><h3>School</h3></div><span class="pal" style="--n:3" aria-hidden="true"><i></i></span></div>
       <ul>
         <li>
           <h4>SETEC Institute</h4>
           <p>Management Information Systems, since 2022.</p>
         </li>
         <li>
-          <h4>Australian Centre for Education (ACE)</h4>
-          <p>General English Program, all 12 levels, 2021 to 2023.</p>
+          <h4>Australian Centre for Education</h4>
+          <p>English, all 12 levels, 2021 to 2023.</p>
         </li>
       </ul>
     </section>
