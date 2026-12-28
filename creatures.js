@@ -31,7 +31,7 @@
 
   const atlas = new Image();
   const pointer = { x: 0, y: 0, at: 0, mouse: false };
-  const mood = { now: 0, hush: false, until: 0, next: 9000, lost: 0 };
+  const mood = { hush: false, until: 0, next: 9000, lost: 0 };
   let scale = 1, begin = 0, last = -1;
 
   const put = (name, dx = 0, dy = 0) => {
@@ -51,14 +51,12 @@
   const flicker = (name, t, offset) => { if ((t * 2.2 + offset) % 3 < 2) put(name, ((t * 6 | 0) % 2) * 1.2, 0); };
 
   const drawEyes = (name, t, seed) => {
-    const { now, hush } = mood;
-    const blink = !hush && name !== 'duck' && (t + seed * 1.37) % (3.4 + seed % 3 * .9) < .17;
+    const { hush } = mood;
+    const blink = !hush && name !== 'duck' && (t + seed * 1.37) % (6.8 + seed % 3 * 1.8) < .17;
     const at = pointer.mouse ? ctx.getTransform().inverse().transformPoint(new DOMPoint(pointer.x * scale, pointer.y * scale)) : null;
     const [first] = eyes[name];
     const near = at ? hypot(at.x - first[0], at.y - first[1]) : 1e9;
-    const shy = !hush && near < 105;
-    const glance = !at && (now / 1000 + seed * .5) % 6 > 4;
-    const lid = hush || shy || name === 'duck' ? 0 : .8;
+    const lid = hush || near < 105 || name === 'duck' ? 0 : .8;
     eyes[name].forEach(([ex, ey, er, px, py, pr], i) => {
       if (blink) {
         const clay = ctx.createRadialGradient(ex - er * .3, ey - er * .4, er * .1, ex, ey, er * 1.15);
@@ -76,16 +74,7 @@
         ctx.stroke();
         return;
       }
-      let ux = 0, uy = 0;
-      if (at) {
-        const dx = at.x - ex, dy = at.y - ey, d = hypot(dx, dy) || 1;
-        if (shy) { ux = dx > 0 ? -.75 : .75; uy = -.65; }
-        else if (lid) { ux = max(-1, min(1, dx / 45)); uy = max(.12, min(.6, dy / 260)); }
-        else { const k = min(1, d / 60); ux = dx / d * k; uy = dy / d * k; }
-      } else if (!hush) {
-        ux = glance ? (seed % 2 ? .95 : -.95) : 0;
-        uy = lid ? .25 : 0;
-      }
+      const ux = eyes[name].length > 1 ? (i ? -.1 : .1) : 0, uy = lid ? .2 : 0;
       const reach = max(er - pr - 1.8, 0);
       put(`p_${name}${i}`, ex + ux * reach - px, ey + uy * reach - py);
       if (!lid) return;
@@ -250,7 +239,6 @@
     const tick = Math.floor((now - begin) / step) * step;
     if (tick === last) return;
     last = tick;
-    mood.now = now;
     if (!mood.hush && age > 5 && now - pointer.at > 7000 && now > mood.next && !document.querySelector('dialog[open]')) {
       mood.hush = true;
       mood.until = now + 2600;
