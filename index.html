@@ -19,19 +19,21 @@
   ::selection { background: var(--fg); color: var(--bg); }
   main {
     position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; padding: var(--pad);
-    display: flex; flex-direction: column; justify-content: space-between;
+    display: flex; flex-direction: column; justify-content: flex-end;
   }
-  h1 { position: relative; z-index: 1; font-weight: 400; font-size: clamp(2.5rem, min(7vw, 19vw - 13.6vh, 16vh), 9rem); line-height: .9; letter-spacing: -.02em; text-align: center; white-space: nowrap; }
+  h1 { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 400; font-size: min(5.6vw, 20vh); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
   .info { position: relative; z-index: 1; }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8em; max-width: 54vw; margin-top: .5em; font-size: clamp(1rem, 1.25vw, 1.375rem); line-height: 1.6; }
   a { color: inherit; white-space: nowrap; text-decoration-thickness: .1em; text-underline-offset: .18em; }
   a:focus-visible { outline: 3px solid; outline-offset: 6px; }
   @media (hover: hover) { a:hover { text-decoration-style: wavy; } }
-  .stack { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; }
+  .stack { position: absolute; right: 0; bottom: 0; height: min(100%, 65vw); width: auto; }
   @media (max-aspect-ratio: 23/20) {
-    h1 { font-size: min(15vw, 11vh); }
+    main { justify-content: space-between; }
+    h1 { position: relative; left: 0; top: 0; transform: none; font-size: min(23vw, 16vh); line-height: .78; letter-spacing: -.03em; margin-left: -.03em; }
+    h1 span { display: block; }
     nav { max-width: none; }
-    .stack { position: static; flex: 1 1 0; min-height: 12rem; height: 0; width: 100%; margin: 1rem 0; object-fit: contain; object-position: center bottom; }
+    .stack { position: static; flex: 1 1 0; min-height: 12rem; height: 0; width: 100%; margin: 1rem 0; object-fit: contain; object-position: right bottom; }
   }
   @media (max-width: 480px) { nav { gap: 0 .65em; line-height: 1.75; } }
   @media (max-width: 350px) { nav { max-width: 13em; } }
@@ -103,7 +105,7 @@
 </head>
 <body>
 <main>
-  <h1>Rith Sombo</h1>
+  <h1><span>Rith </span><span>Sombo</span></h1>
   <img class="stack" src="full-stack.webp" width="706" height="1064" alt="">
   <div class="info">
     <p>Software engineer</p>
