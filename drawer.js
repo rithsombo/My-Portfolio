@@ -52,13 +52,13 @@
   header.addEventListener('pointerup', release);
   header.addEventListener('pointercancel', release);
 
-  const pals = drawer.querySelectorAll('.pal, .kit');
+  const pals = drawer.querySelectorAll('.pal');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const watcher = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) e.target.classList.add('up');
   }, { root: drawer.querySelector('.scroll') });
   pals.forEach(pal => watcher.observe(pal));
-  drawer.querySelectorAll('.pal, .poke').forEach(pal => {
+  pals.forEach(pal => {
     pal.addEventListener('click', () => {
       if (still.matches) return;
       const spin = Math.random() < .3 ? 360 : 0;
