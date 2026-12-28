@@ -37,12 +37,6 @@
   a:focus-visible { outline: 3px solid; outline-offset: 6px; }
   @media (hover: hover) { a:hover { text-decoration-style: wavy; } }
   .stack { position: absolute; right: 0; bottom: 0; height: min(100%, 65vw); width: auto; }
-  .bubble { position: fixed; z-index: 2; left: 0; top: 0; width: max-content; max-width: 13rem; padding: .55em .9em .6em; border-radius: 1.2em; font-size: 1.0625rem; line-height: 1.2; text-wrap: balance; color: var(--bg); background: var(--fg); pointer-events: none; opacity: 0; scale: .3; transform-origin: 100% var(--tail); transition: scale .16s ease-in, opacity .12s ease-in; }
-  .bubble::after { content: ""; position: absolute; right: -.45em; top: calc(var(--tail) - .45em); border: .45em solid transparent; border-right: 0; border-left: .6em solid var(--fg); }
-  .bubble.right { transform-origin: 0 var(--tail); }
-  .bubble.right::after { right: auto; left: -.45em; border: .45em solid transparent; border-left: 0; border-right: .6em solid var(--fg); }
-  .bubble.on { opacity: 1; scale: 1; transition: scale .34s cubic-bezier(.34, 1.56, .64, 1), opacity .1s; }
-  @media (max-width: 600px) { .bubble { max-width: 8.25rem; font-size: .9375rem; } }
   @media (max-aspect-ratio: 23/20) {
     h1 { --drop: -.35em; font-size: min(15vw, 11vh); }
     nav { max-width: none; }
@@ -244,6 +238,5 @@
 <script src="creatures.js"></script>
 <script src="drawer.js"></script>
 <script src="name.js"></script>
-<script src="talk.js"></script>
 </body>
 </html>

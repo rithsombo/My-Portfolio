@@ -224,7 +224,6 @@
     if (!mood.hush && age > 5 && now - pointer.at > 7000 && now > mood.next && !document.querySelector('dialog[open]')) {
       mood.hush = true;
       mood.until = now + 2600;
-      dispatchEvent(new Event('hush'));
     }
     if (mood.hush) {
       mood.lost += step;
