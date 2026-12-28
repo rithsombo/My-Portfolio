@@ -5,7 +5,7 @@
   const META = {"sprites":{"star":[0,0,163,212,485,260],"monitor":[165,0,212,179,197,781],"moct":[379,0,255,173,145,430],"pancakes":[0,214,179,159,217,651],"octopus":[181,214,222,155,164,448],"frog":[405,214,118,147,369,3],"database":[525,214,148,130,235,332],"banana":[0,375,200,128,292,121],"server":[202,375,221,123,219,560],"duck":[425,375,97,109,241,246],"ground":[0,505,624,91,12,910],"flag":[0,598,97,85,487,0],"kick":[99,598,51,80,381,218],"armML":[152,598,56,75,156,818],"armPL":[210,598,48,58,185,714],"armPR":[260,598,45,54,382,723],"armMR":[307,598,74,48,371,875],"mfrog":[383,598,45,48,344,29],"cubeA":[430,598,50,46,180,429],"mbanana":[482,598,31,46,436,237],"cubeB":[515,598,50,42,145,484],"cubeC":[567,598,51,42,348,452],"mduck":[620,598,45,42,208,222],"mball":[0,685,58,40,540,894],"wingL":[60,685,42,40,219,306],"wingR":[104,685,37,40,313,280],"mmonitor":[143,685,35,38,172,781],"ball":[180,685,37,37,500,879],"mserver":[219,685,34,34,414,679],"p_ground0":[255,685,25,25,107,966],"p_ground1":[282,685,25,25,144,963],"p_ball0":[309,685,24,24,498,883],"p_monitor0":[335,685,21,21,256,829],"p_monitor1":[358,685,21,21,288,834],"p_database1":[381,685,19,19,334,364],"p_octopus1":[402,685,19,19,283,463],"p_banana1":[423,685,18,18,401,150],"p_duck0":[443,685,17,17,257,259],"p_database0":[462,685,17,17,313,370],"p_banana0":[481,685,16,16,376,137],"p_duck1":[499,685,16,16,290,248],"p_octopus0":[517,685,16,16,250,457],"p_frog0":[535,685,15,15,395,54],"p_frog1":[552,685,15,15,423,52]},"eyes":{"frog":[[402.5,62,9.5,402.4,61.5,3.1],[431,60.5,9.5,430.4,59.4,3.2]],"banana":[[387,148,10.5,384.4,144.9,3.7],[410,159,11,409.8,158.8,4.6]],"duck":[[261.5,271,12.5,265.9,267.4,4.0],[296,260,10,298.4,256.6,3.9]],"database":[[312.5,375,15.5,321.6,379.0,4.4],[345,367,15.5,343.6,373.6,5.3]],"octopus":[[261.5,476,15,258.0,465.8,3.9],[295,481.5,15.5,292.5,472.1,5.0]],"monitor":[[268.5,843,18,267.0,839.7,6.5],[305.5,849,18.5,298.4,844.5,6.2]],"ground":[[112,979,18,119.6,978.6,8.4],[148,977,18,156.3,975.7,8.2]],"ball":[[518,897,18,510.5,895.1,8.0]]}};
   const { sprites, eyes } = META;
   const W = 706, H = 1064, PAD = 40, STEP = 1000 / 12;
-  const { sin, cos, PI, max, min, abs, hypot } = Math;
+  const { sin, PI, max, min, abs } = Math;
 
   const LIDS = {
     frog: ['#9ccbaa', '#5f9a78'], banana: ['#fbd12a', '#dba000'], database: ['#e3d3b8', '#a8906d'],
@@ -30,7 +30,7 @@
   if (!ctx) return;
 
   const atlas = new Image();
-  const pointer = { x: 0, y: 0, at: 0, mouse: false };
+  const pointer = { at: 0 };
   const mood = { hush: false, until: 0, next: 9000, lost: 0 };
   let scale = 1, begin = 0, last = -1;
 
@@ -53,10 +53,6 @@
   const drawEyes = (name, t, seed) => {
     const { hush } = mood;
     const blink = !hush && name !== 'duck' && (t + seed * 1.37) % (6.8 + seed % 3 * 1.8) < .17;
-    const at = pointer.mouse ? ctx.getTransform().inverse().transformPoint(new DOMPoint(pointer.x * scale, pointer.y * scale)) : null;
-    const [first] = eyes[name];
-    const near = at ? hypot(at.x - first[0], at.y - first[1]) : 1e9;
-    const lid = hush || near < 105 || name === 'duck' ? 0 : .8;
     eyes[name].forEach(([ex, ey, er, px, py, pr], i) => {
       if (blink) {
         const clay = ctx.createRadialGradient(ex - er * .3, ey - er * .4, er * .1, ex, ey, er * 1.15);
@@ -74,23 +70,9 @@
         ctx.stroke();
         return;
       }
-      const ux = eyes[name].length > 1 ? (i ? -.1 : .1) : 0, uy = lid ? .2 : 0;
+      const ux = eyes[name].length > 1 ? (i ? -.1 : .1) : 0;
       const reach = max(er - pr - 1.8, 0);
-      put(`p_${name}${i}`, ex + ux * reach - px, ey + uy * reach - py);
-      if (!lid) return;
-      const edge = ey - er * (1 - lid), half = Math.sqrt(er * er - (edge - ey) ** 2), tilt = er * .14 * (i ? -1 : 1);
-      ctx.fillStyle = LIDS[name][0];
-      ctx.beginPath();
-      ctx.arc(ex, ey, er * 1.05, PI + Math.asin((ey - edge) / er), -Math.asin((ey - edge) / er));
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(40, 26, 14, .8)';
-      ctx.lineWidth = max(1.8, er * .17);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(ex - half, edge - tilt);
-      ctx.lineTo(ex + half, edge + tilt);
-      ctx.stroke();
+      put(`p_${name}${i}`, ex + ux * reach - px, ey - py);
     });
   };
 
@@ -255,16 +237,12 @@
     drawScene(t, t);
   };
 
-  const look = (x, y) => {
-    const box = canvas.getBoundingClientRect();
-    const shown = min(box.height / H, box.width / W) || 1;
-    pointer.x = (x - box.left - (box.width - W * shown) / 2) / shown;
-    pointer.y = (y - box.bottom) / shown + H;
+  const notice = () => {
     pointer.at = performance.now();
     if (mood.hush) mood.until = min(mood.until, pointer.at + 250);
   };
-  addEventListener('pointermove', e => { pointer.mouse = e.pointerType === 'mouse'; look(e.clientX, e.clientY); }, { passive: true });
-  addEventListener('look', e => { pointer.mouse = true; look(e.detail.x, e.detail.y); });
+  addEventListener('pointermove', notice, { passive: true });
+  addEventListener('look', notice);
 
   poster.style.visibility = 'hidden';
   atlas.onerror = () => { poster.style.visibility = ''; };
