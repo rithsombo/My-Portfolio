@@ -22,6 +22,15 @@
     display: flex; flex-direction: column; justify-content: flex-end;
   }
   h1 { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 400; font-size: min(5.6vw, 20vh); line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
+  h1 i { display: inline-block; font-style: normal; transform-origin: 50% 88%; animation: plop .62s calc(.15s + var(--i) * 65ms) backwards; }
+  @keyframes plop {
+    0% { opacity: 0; transform: translateY(var(--drop, -.75em)) scale(.86, 1.16); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    15% { opacity: 1; }
+    40% { transform: scale(1.24, .62); animation-timing-function: ease-out; }
+    60% { transform: translateY(-.05em) scale(.91, 1.12); animation-timing-function: ease-in-out; }
+    80% { transform: scale(1.05, .94); animation-timing-function: ease-in-out; }
+  }
+  @media (prefers-reduced-motion: reduce) { h1 i { animation: none; } }
   .info { position: relative; z-index: 1; }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8em; max-width: 54vw; margin-top: .5em; font-size: clamp(1rem, 1.25vw, 1.375rem); line-height: 1.6; }
   a { color: inherit; white-space: nowrap; text-decoration-thickness: .1em; text-underline-offset: .18em; }
@@ -31,6 +40,7 @@
   @media (max-aspect-ratio: 23/20) {
     main { justify-content: space-between; }
     h1 { position: relative; left: 0; top: 0; transform: none; font-size: min(23vw, 16vh); line-height: .78; letter-spacing: -.03em; margin-left: -.03em; }
+    h1 { --drop: -.16em; }
     h1 span { display: block; }
     nav { max-width: none; }
     .stack { position: static; flex: 1 1 0; min-height: 12rem; height: 0; width: 100%; margin: 1rem 0; object-fit: contain; object-position: right bottom; }
@@ -105,7 +115,7 @@
 </head>
 <body>
 <main>
-  <h1><span>Rith </span><span>Sombo</span></h1>
+  <h1 aria-label="Rith Sombo"><span aria-hidden="true"><i style="--i:0">R</i><i style="--i:1">i</i><i style="--i:2">t</i><i style="--i:3">h</i> </span><span aria-hidden="true"><i style="--i:4">S</i><i style="--i:5">o</i><i style="--i:6">m</i><i style="--i:7">b</i><i style="--i:8">o</i></span></h1>
   <img class="stack" src="full-stack.webp" width="706" height="1064" alt="">
   <div class="info">
     <p>Software engineer</p>
@@ -230,5 +240,6 @@
 </dialog>
 <script src="creatures.js"></script>
 <script src="drawer.js"></script>
+<script src="name.js"></script>
 </body>
 </html>
