@@ -30,7 +30,8 @@
   if (!ctx) return;
 
   const atlas = new Image();
-  const pointer = { x: 0, y: 0, at: -1e9 };
+  const pointer = { x: 0, y: 0, at: 0, mouse: false };
+  const mood = { now: 0, hush: false, until: 0, next: 9000, lost: 0 };
   let scale = 1, begin = 0, last = -1;
 
   const put = (name, dx = 0, dy = 0) => {
@@ -49,17 +50,15 @@
   const spin = (name, x, y, angle) => around(x, y, angle, 1, 1, () => put(name));
   const flicker = (name, t, offset) => { if ((t * 2.2 + offset) % 3 < 2) put(name, ((t * 6 | 0) % 2) * 1.2, 0); };
 
-  const wander = t => {
-    const beat = Math.floor(t / 1.7);
-    const a = sin(beat * 12.9898) * 43758.5453;
-    const angle = (a - Math.floor(a)) * 2 * PI;
-    return [cos(angle), sin(angle) * .8];
-  };
-
   const drawEyes = (name, t, seed) => {
-    const following = performance.now() - pointer.at < 4000;
-    const blink = name !== 'duck' && (t + seed * 1.37) % (3.4 + seed % 3 * .9) < .17;
-    const inverse = following ? ctx.getTransform().inverse() : null;
+    const { now, hush } = mood;
+    const blink = !hush && name !== 'duck' && (t + seed * 1.37) % (3.4 + seed % 3 * .9) < .17;
+    const at = pointer.mouse ? ctx.getTransform().inverse().transformPoint(new DOMPoint(pointer.x * scale, pointer.y * scale)) : null;
+    const [first] = eyes[name];
+    const near = at ? hypot(at.x - first[0], at.y - first[1]) : 1e9;
+    const shy = !hush && near < 105;
+    const glance = !at && (now / 1000 + seed * .5) % 6 > 4;
+    const lid = hush || shy || name === 'duck' ? 0 : .8;
     eyes[name].forEach(([ex, ey, er, px, py, pr], i) => {
       if (blink) {
         const clay = ctx.createRadialGradient(ex - er * .3, ey - er * .4, er * .1, ex, ey, er * 1.15);
@@ -77,14 +76,32 @@
         ctx.stroke();
         return;
       }
-      let ux, uy;
-      if (following) {
-        const p = inverse.transformPoint(new DOMPoint(pointer.x * scale, pointer.y * scale));
-        const dx = p.x - ex, dy = p.y - ey, d = hypot(dx, dy) || 1, k = min(1, d / 60);
-        ux = dx / d * k; uy = dy / d * k;
-      } else [ux, uy] = wander(t + seed * .4);
+      let ux = 0, uy = 0;
+      if (at) {
+        const dx = at.x - ex, dy = at.y - ey, d = hypot(dx, dy) || 1;
+        if (shy) { ux = dx > 0 ? -.75 : .75; uy = -.65; }
+        else if (lid) { ux = max(-1, min(1, dx / 45)); uy = max(.12, min(.6, dy / 260)); }
+        else { const k = min(1, d / 60); ux = dx / d * k; uy = dy / d * k; }
+      } else if (!hush) {
+        ux = glance ? (seed % 2 ? .95 : -.95) : 0;
+        uy = lid ? .25 : 0;
+      }
       const reach = max(er - pr - 1.8, 0);
       put(`p_${name}${i}`, ex + ux * reach - px, ey + uy * reach - py);
+      if (!lid) return;
+      const edge = ey - er * (1 - lid), half = Math.sqrt(er * er - (edge - ey) ** 2), tilt = er * .14 * (i ? -1 : 1);
+      ctx.fillStyle = LIDS[name][0];
+      ctx.beginPath();
+      ctx.arc(ex, ey, er * 1.05, PI + Math.asin((ey - edge) / er), -Math.asin((ey - edge) / er));
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(40, 26, 14, .8)';
+      ctx.lineWidth = max(1.8, er * .17);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(ex - half, edge - tilt);
+      ctx.lineTo(ex + half, edge + tilt);
+      ctx.stroke();
     });
   };
 
@@ -233,18 +250,33 @@
     const tick = Math.floor((now - begin) / step) * step;
     if (tick === last) return;
     last = tick;
-    drawScene(tick / 1000, tick / 1000);
+    mood.now = now;
+    if (!mood.hush && age > 5 && now - pointer.at > 7000 && now > mood.next && !document.querySelector('dialog[open]')) {
+      mood.hush = true;
+      mood.until = now + 2600;
+      dispatchEvent(new Event('hush'));
+    }
+    if (mood.hush) {
+      mood.lost += step;
+      if (now > mood.until) {
+        mood.hush = false;
+        mood.next = now + 24000;
+      }
+    }
+    const t = (tick - mood.lost) / 1000;
+    drawScene(t, t);
   };
 
   const look = (x, y) => {
     const box = canvas.getBoundingClientRect();
     const shown = min(box.height / H, box.width / W) || 1;
-    pointer.x = (x - box.right) / shown + W;
+    pointer.x = (x - box.left - (box.width - W * shown) / 2) / shown;
     pointer.y = (y - box.bottom) / shown + H;
     pointer.at = performance.now();
+    if (mood.hush) mood.until = min(mood.until, pointer.at + 250);
   };
-  addEventListener('pointermove', e => look(e.clientX, e.clientY), { passive: true });
-  addEventListener('look', e => look(e.detail.x, e.detail.y));
+  addEventListener('pointermove', e => { pointer.mouse = e.pointerType === 'mouse'; look(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('look', e => { pointer.mouse = true; look(e.detail.x, e.detail.y); });
 
   poster.style.visibility = 'hidden';
   atlas.onerror = () => { poster.style.visibility = ''; };
