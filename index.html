@@ -24,18 +24,17 @@
   h1 { position: relative; z-index: 1; font-weight: 400; font-size: clamp(3.25rem, min(25vw - 17vh, 30vh), 22rem); line-height: .78; letter-spacing: -.03em; margin-left: -.03em; }
   h1 span { display: block; }
   .info { position: relative; z-index: 1; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: .7em; margin-top: .6em; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8em; max-width: 54vw; }
   a { color: inherit; white-space: nowrap; text-decoration-thickness: .1em; text-underline-offset: .18em; }
   a:focus-visible { outline: 3px solid; outline-offset: 6px; }
   @media (hover: hover) { a:hover { text-decoration-style: wavy; } }
-  .logo { border-radius: 50%; }
-  .logo svg { display: block; width: max(2.75rem, 1.7em); height: max(2.75rem, 1.7em); fill: currentColor; transition: transform .15s ease-out; }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .logo:hover svg { transform: rotate(-10deg); } }
   .stack { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; }
   @media (max-aspect-ratio: 23/20) {
     h1 { font-size: min(23vw, 16vh); }
+    nav { max-width: none; }
     .stack { position: static; flex: 1 1 0; min-height: 12rem; height: 0; width: 100%; margin: 1rem 0; object-fit: contain; object-position: right bottom; }
   }
+  @media (max-width: 480px) { nav { max-width: 13em; row-gap: .3em; margin-top: .25em; } }
 
   .open { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .18em; }
   button:focus-visible { outline: 3px solid; outline-offset: 6px; }
@@ -103,12 +102,12 @@
   <div class="info">
     <p>Full-stack developer</p>
     <p><button class="open" type="button" aria-haspopup="dialog">Who’s this guy?</button></p>
-    <p><a href="mailto:rith.sombo.22@gmail.com">rith.sombo.22@gmail.com</a></p>
     <nav aria-label="Contact">
-      <a class="logo" href="https://t.me/rsombo" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-      <a class="logo" href="https://github.com/rithsombo" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-      <a class="logo" href="https://www.linkedin.com/in/rith-sombo-1811a0265" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path fill="var(--bg)" transform="translate(6.2 5.6) scale(.48)" d="M4.98 3.5C4.98 4.881 3.87 6 2.5 6S.02 4.881.02 3.5C.02 2.12 1.13 1 2.5 1s2.48 1.12 2.48 2.5zM5 8H0v16h5V8zm7.982 0H8.014v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0V24H24V13.869c0-7.88-8.922-7.593-11.018-3.714V8z"/></svg></a>
-      <a class="logo" href="tel:+855967596681" aria-label="Call 096 759 6681" title="Call 096 759 6681"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path fill="var(--bg)" transform="translate(4.2 4.2) scale(.65)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+      <a href="mailto:rith.sombo.22@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/rith-sombo-1811a0265" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rithsombo" target="_blank" rel="noopener">GitHub</a>
+      <a href="tel:+855967596681" title="096 759 6681">Phone</a>
+      <a href="https://t.me/rsombo" target="_blank" rel="noopener">Telegram</a>
     </nav>
   </div>
 </main>
