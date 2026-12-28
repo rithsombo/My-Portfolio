@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rith Sombo — Full-stack Developer</title>
+<meta name="description" content="Rith Sombo is a full-stack developer building fast, reliable web apps.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --bg: #ffffff; --fg: #17120a; --pad: clamp(1.25rem, 3.2vw, 3.5rem); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  body { font: 400 clamp(1.25rem, 1.9vw, 2rem)/1.3 "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif; color: var(--fg); }
+  ::selection { background: var(--fg); color: var(--bg); }
+  main {
+    position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; padding: var(--pad);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  h1 { position: relative; z-index: 1; font-weight: 400; font-size: clamp(3.25rem, min(25vw - 17vh, 30vh), 22rem); line-height: .78; letter-spacing: -.03em; margin-left: -.03em; }
+  h1 span { display: block; }
+  .info { position: relative; z-index: 1; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: .7em; margin-top: .6em; }
+  a { color: inherit; white-space: nowrap; text-decoration-thickness: .1em; text-underline-offset: .18em; }
+  a:focus-visible { outline: 3px solid; outline-offset: 6px; }
+  @media (hover: hover) { a:hover { text-decoration-style: wavy; } }
+  .logo { border-radius: 50%; }
+  .logo svg { display: block; width: max(2.75rem, 1.7em); height: max(2.75rem, 1.7em); fill: currentColor; transition: transform .15s ease-out; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .logo:hover svg { transform: rotate(-10deg); } }
+  .stack { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; }
+  @media (max-aspect-ratio: 23/20) {
+    h1 { font-size: min(23vw, 16vh); }
+    .stack { position: static; flex: 1 1 0; min-height: 12rem; height: 0; width: 100%; margin: 1rem 0; object-fit: contain; object-position: right bottom; }
+  }
+
+  .open { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .18em; }
+  button:focus-visible { outline: 3px solid; outline-offset: 6px; }
+  @media (hover: hover) { .open:hover { text-decoration-style: wavy; } }
+
+  .drawer {
+    --off: translateX(-102%);
+    position: fixed; inset: 0 auto 0 0; width: max(46vw, min(80vw - 52vh, 98vh + 4rem)); height: 100%; max-width: none; max-height: none;
+    border: 0; border-radius: 0 2.5rem 2.5rem 0; overflow: hidden; color: #fff3da; background: #1f5c45;
+    transform: var(--off);
+    transition: transform .26s cubic-bezier(.4, 0, 1, 1), overlay .26s allow-discrete, display .26s allow-discrete;
+  }
+  .drawer[open] { display: flex; flex-direction: column; transform: none; transition-duration: .42s; transition-timing-function: cubic-bezier(.32, .72, 0, 1); }
+  @starting-style { .drawer[open] { transform: var(--off); } }
+  .drawer::backdrop { background: transparent; }
+  .drawer ::selection { background: #fff3da; color: #1f5c45; }
+  .drawer header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--pad) var(--pad) 1.25rem; }
+  .drawer h2 { font-weight: 400; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1; letter-spacing: -.02em; }
+  .close { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; color: inherit; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .close svg { width: 1.5rem; height: 1.5rem; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; transition: transform .15s ease-out; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .close:hover svg { transform: rotate(90deg); } }
+  .scroll::-webkit-scrollbar { display: none; }
+  .scroll { scrollbar-width: none; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .75rem var(--pad) var(--pad); }
+  .drawer section { margin-top: 2.75rem; }
+  .drawer section:first-child { margin-top: 0; }
+  .drawer h3 { font-weight: 400; font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1.1; letter-spacing: -.01em; }
+  .drawer .now { margin: 1.1rem 0 2rem .5em; font-size: clamp(2rem, 3vw, 2.75rem); }
+  .drawer .now a { position: relative; display: inline-block; text-decoration: none; white-space: nowrap; }
+  .now svg { position: absolute; left: 50%; top: 50%; width: 118%; transform: translate(-50%, -50%); overflow: visible; fill: none; stroke: #ffd23f; stroke-width: 11; stroke-linecap: round; pointer-events: none; }
+  .now path { stroke-dasharray: 1; animation: boil .54s step-end 1.2s infinite both; }
+  .now path:nth-child(1) { animation: draw .75s cubic-bezier(.65, 0, .35, 1) .35s backwards, boil .54s step-end 1.2s infinite; }
+  .now path:nth-child(2) { animation-delay: 1.38s; }
+  .now path:nth-child(3) { animation-delay: 1.56s; }
+  .now path:nth-child(n + 2) { opacity: 0; animation-fill-mode: none; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes boil { 0% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .now path, .now path:nth-child(n) { animation: none; } }
+  .drawer h4 { font-weight: 400; font-size: 1.1875rem; line-height: 1.25; }
+  .drawer .scroll a { white-space: normal; text-decoration-color: #8fc7a8; }
+  .drawer .scroll p, .drawer dd { max-width: 34em; font: 600 1.0625rem/1.45 Nunito, system-ui, sans-serif; text-wrap: pretty; }
+  .drawer .scroll .role { margin-top: .2rem; color: #b4d6c4; }
+  .drawer ul { list-style: none; display: grid; gap: 1.1rem; margin-top: 1.1rem; }
+  .drawer li p { margin-top: .1rem; }
+  .drawer dl { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.5rem; align-items: baseline; margin-top: 1.1rem; }
+  .drawer dt { font-size: 1.1875rem; }
+  .drawer section > h3 + p:not(.role) { margin-top: .5rem; }
+  @media (max-aspect-ratio: 23/20) {
+    .drawer { --off: translateY(102%); inset: auto 0 0 0; width: 100%; height: auto; max-height: 80vh; max-height: 80svh; border-radius: 2rem 2rem 0 0; }
+    .drawer header { position: relative; padding-top: 2.25rem; touch-action: none; cursor: grab; }
+    .drawer header::before { content: ""; position: absolute; top: .75rem; left: 50%; width: 3rem; height: .3rem; margin-left: -1.5rem; border-radius: 9px; background: currentColor; opacity: .5; }
+    .scroll { padding-bottom: max(var(--pad), env(safe-area-inset-bottom)); }
+  }
+  .drawer.dragging { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .drawer, .drawer[open] { transform: none; opacity: 0; transition: opacity .15s, overlay .15s allow-discrete, display .15s allow-discrete; }
+    .drawer[open] { opacity: 1; }
+    @starting-style { .drawer[open] { transform: none; opacity: 0; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1><span>Rith </span><span>Sombo</span></h1>
+  <img class="stack" src="full-stack.webp" width="706" height="1064" alt="">
+  <div class="info">
+    <p>Full-stack developer</p>
+    <p><button class="open" type="button" aria-haspopup="dialog">About me</button></p>
+    <p><a href="mailto:rith.sombo.22@gmail.com">rith.sombo.22@gmail.com</a></p>
+    <nav aria-label="Contact">
+      <a class="logo" href="https://t.me/rsombo" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+      <a class="logo" href="https://github.com/rithsombo" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a class="logo" href="tel:+855967596681" aria-label="Call 096 759 6681" title="Call 096 759 6681"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path fill="var(--bg)" transform="translate(4.2 4.2) scale(.65)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+    </nav>
+  </div>
+</main>
+<dialog class="drawer" aria-labelledby="about">
+  <header>
+    <h2 id="about">About me</h2>
+    <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  </header>
+  <div class="scroll">
+    <section>
+      <p class="role">Where I work now</p>
+      <h3 class="now"><a href="https://haystack-solutions.com/" target="_blank" rel="noopener">Haystack Labs<svg viewBox="0 0 770 216" aria-hidden="true"><path pathLength="1" d="M135 39C147 37 180 30 208 28C236 26 263 27 304 26C344 24 411 18 452 18C493 18 521 24 551 26C581 28 609 29 631 32C654 36 672 40 687 45C703 50 714 57 723 64C733 70 739 75 742 85C745 94 743 111 740 121C736 131 730 135 720 142C710 149 698 157 681 162C664 167 642 168 619 172C597 176 575 181 546 185C516 188 485 192 444 193C402 195 337 195 297 194C258 194 233 191 206 189C179 187 157 186 135 181C114 177 93 169 80 164C66 158 61 154 53 147C44 141 32 134 30 125C27 115 32 101 38 92C44 83 52 78 63 71C75 65 90 59 107 54C124 49 143 43 165 39C188 35 213 33 244 30C275 28 333 26 351 25"/><path pathLength="1" d="M135 36C147 35 181 29 209 27C238 25 264 25 305 24C346 24 413 23 454 23C495 23 524 23 553 24C582 26 606 29 628 32C649 35 667 38 682 43C697 48 709 56 718 63C727 70 732 76 736 86C739 95 741 112 738 121C735 131 728 135 717 142C707 149 693 159 677 164C660 170 640 173 618 176C595 180 573 184 543 186C514 189 484 191 443 192C402 193 338 193 298 192C258 191 230 190 204 188C177 185 158 179 138 176C117 172 93 170 79 166C65 161 60 157 52 150C45 143 37 135 34 125C31 115 30 102 36 92C41 83 52 76 64 69C77 63 91 58 109 53C126 48 146 45 168 41C191 37 214 32 244 30C274 28 333 29 351 29"/><path pathLength="1" d="M130 43C143 41 178 34 206 31C235 28 262 28 303 26C344 24 412 20 454 19C496 18 525 18 554 20C583 23 604 29 626 33C648 38 671 41 686 46C702 51 710 57 720 63C730 70 740 75 744 85C748 94 746 110 742 120C739 130 733 137 723 144C712 151 694 157 677 161C659 166 642 169 620 173C598 176 574 180 544 184C515 187 485 193 444 194C402 195 337 191 297 190C258 190 231 192 204 191C177 189 155 186 135 181C116 177 101 169 87 164C73 159 61 156 52 150C43 143 34 135 33 125C31 115 37 101 41 92C46 83 48 78 60 73C71 67 91 63 109 57C126 52 144 43 166 40C189 36 214 36 244 34C275 33 333 32 351 32"/></svg></a></h3>
+      <ul>
+        <li>
+          <h4><a href="https://www.joinnova.global/" target="_blank" rel="noopener">Nova+</a></h4>
+          <p>The website for a wallet and card company, in English, French and Spanish, with card applications and checkout.</p>
+        </li>
+        <li>
+          <h4>Nova Ops</h4>
+          <p>The internal back office that tracks Nova+ referral rewards, from the first check to the approved payout.</p>
+        </li>
+        <li>
+          <h4><a href="https://pmeavocats.com/" target="_blank" rel="noopener">PME Avocats</a></h4>
+          <p>A French and English website for a business law firm in Quebec, on Shopify.</p>
+        </li>
+        <li>
+          <h4>Protection Facile</h4>
+          <p>A landing page in French for a free webinar on protecting your assets. Signing up starts a GoHighLevel workflow that sends each person timed email and SMS alerts.</p>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h3>Sea Ventures</h3>
+      <p class="role">Frontend developer</p>
+      <ul>
+        <li>
+          <h4>J.Keydge</h4>
+          <p>A headless Shopify store for jackets and apparel, with customer accounts and wholesale-only ordering at custom prices.</p>
+        </li>
+        <li>
+          <h4>Camboticket app</h4>
+          <p>Mobile booking, checkout, notifications and activity search.</p>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h3>Wonderpass</h3>
+      <p class="role">Frontend developer</p>
+      <ul>
+        <li>
+          <h4>Go.Ticket and Go.Cinema</h4>
+          <p>Ticket and cinema booking that runs inside the Wing, Bakong, U-Pay and Phillip apps. The cinema one was made with Legend Cinema and Prime Cinema.</p>
+        </li>
+        <li>
+          <h4>Go.Transport</h4>
+          <p>Booking and travel passes as a mini app inside bank apps such as Wing.</p>
+        </li>
+        <li>
+          <h4>Cigardash</h4>
+          <p>A complete online cigar store, from picking a product to checkout.</p>
+        </li>
+        <li>
+          <h4>Live.</h4>
+          <p>I helped redesign the event details and checkout pages.</p>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h3>International University</h3>
+      <p class="role">Full-stack developer</p>
+      <ul>
+        <li>
+          <h4>IU app</h4>
+          <p>A mobile app where students request leave, pay tuition with ABA and get notifications. I built all of it, front to back.</p>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h3>My own projects</h3>
+      <ul>
+        <li>
+          <h4><a href="https://github.com/rithsombo/skincare-shop" target="_blank" rel="noopener">Skincare shop</a></h4>
+          <p>An online store with products, collections and a cart.</p>
+        </li>
+        <li>
+          <h4><a href="https://github.com/rithsombo/skincare-shop-portal" target="_blank" rel="noopener">Skincare shop portal</a></h4>
+          <p>The admin side of that shop: products, collections, photos and team invites.</p>
+        </li>
+        <li>
+          <h4><a href="https://github.com/rithsombo/small-parking-system" target="_blank" rel="noopener">Parking system</a></h4>
+          <p>Checks vehicles in and out, with tickets, slots and penalties.</p>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h3>What I build with</h3>
+      <dl>
+        <dt>Web</dt><dd>TypeScript, React, Next.js, Vue, Remix, Tailwind CSS, shadcn/ui, Motion</dd>
+        <dt>Mobile</dt><dd>React Native, Expo, Flutter</dd>
+        <dt>State</dt><dd>TanStack Query, SWR, Zustand, Redux, Pinia, Zod</dd>
+        <dt>Back end</dt><dd>Laravel, PHP, .NET, Express, Python, Flask</dd>
+        <dt>Data</dt><dd>PostgreSQL, MySQL, SQL Server, MongoDB, Supabase, Convex, Prisma, Drizzle</dd>
+        <dt>Shipping</dt><dd>Shopify, Vercel, Netlify, Sentry, Google Analytics, Meta Pixel</dd>
+        <dt>AI</dt><dd>Claude, Codex, Pi</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>School</h3>
+      <ul>
+        <li>
+          <h4>SETEC Institute</h4>
+          <p>Management Information Systems, since 2022.</p>
+        </li>
+        <li>
+          <h4>Australian Centre for Education (ACE)</h4>
+          <p>General English Program, all 12 levels, 2021 to 2023.</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</dialog>
+<script src="creatures.js"></script>
+<script src="drawer.js"></script>
+</body>
+</html>

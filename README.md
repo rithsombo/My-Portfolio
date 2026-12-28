@@ -1,21 +1,5 @@
-# Next.js template
+# Rith Sombo
 
-This is a Next.js template with shadcn/ui.
+My portfolio: https://rithsombo.vercel.app
 
-## Adding components
-
-To add components to your app, run the following command:
-
-```bash
-npx shadcn@latest add button
-```
-
-This will place the ui components in the `components` directory.
-
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
-```
+Plain HTML, CSS and JavaScript, no build step. The previous version is on the `old-site` branch.
