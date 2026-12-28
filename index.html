@@ -75,18 +75,45 @@
   @media (prefers-reduced-motion: reduce) { .now path, .now path:nth-child(n) { animation: none; } }
   .drawer h4 { font-weight: 400; font-size: 1.1875rem; line-height: 1.25; }
   .drawer .scroll a { white-space: normal; text-decoration-color: #8fc7a8; }
-  .drawer .scroll p, .drawer dd { max-width: 34em; font: 600 1.0625rem/1.45 Nunito, system-ui, sans-serif; text-wrap: pretty; }
+  .drawer .scroll p { max-width: 34em; font: 600 1.0625rem/1.45 Nunito, system-ui, sans-serif; text-wrap: pretty; }
   .drawer .scroll .role { margin-top: .2rem; color: #b4d6c4; }
   .drawer ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.1rem 2rem; margin-top: 1.1rem; }
   .drawer li p { margin-top: .1rem; }
-  .drawer dl { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.5rem; align-items: baseline; margin-top: 1.1rem; }
-  .drawer dt { font-size: 1.1875rem; }
   .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
   .pal { flex: none; width: 6.5rem; height: 6.5rem; margin: -2.5rem 0 -.25rem; cursor: pointer; transform: scale(0); transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
   .pal.up { transform: none; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) .12s; }
   .pal i { display: block; width: 100%; height: 100%; background: url(pals.webp) calc(var(--n) * 100% / 3) 0 / 400% 100% no-repeat; transform-origin: 50% 100%; }
   .pal.up i { animation: sway 1.2s step-end infinite; }
   @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 25% { transform: none; } 50% { transform: rotate(2.5deg) scaleY(.98); } 75% { transform: rotate(.5deg); } }
+  .drawer .kit { grid-template-columns: repeat(7, 1fr); gap: 1.4rem .35rem; margin: 1.4rem 0 0 -.5rem; }
+  .kit li { font: 700 .8125rem/1.2 Nunito, system-ui, sans-serif; text-align: center; }
+  .poke { display: block; width: min(4.25rem, 100%); aspect-ratio: 1; margin: 0 auto .4rem; cursor: pointer; transform: scale(0); -webkit-tap-highlight-color: transparent; }
+  .kit.up .poke { transform: none; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i) * 35ms); }
+  .poke i { display: block; width: 100%; height: 100%; background: url(stack.webp) calc(var(--x) * 100% / 6) calc(var(--y) * 50%) / 700% 300% no-repeat; }
+  .kit.up .poke i { animation: 6s steps(3, end) calc(1.2s + var(--d) * 1s) infinite; }
+  .kit.up .poke .hop { animation-name: hop; transform-origin: 50% 100%; }
+  .kit.up .poke .whirl { animation-name: whirl; }
+  .kit.up .poke .roll { animation-name: roll; }
+  .kit.up .poke .nod { animation-name: nod; }
+  .kit.up .poke .swim { animation-name: swim; }
+  .kit.up .poke .swing { animation-name: swing; transform-origin: 50% 4%; }
+  .kit.up .poke .buzz { animation-name: buzz; }
+  .kit.up .poke .dash { animation-name: dash; }
+  .kit.up .poke .leap { animation-name: leap; }
+  .kit.up .poke .sprout { animation-name: sprout; transform-origin: 50% 100%; }
+  @keyframes hop { 0%, 16%, 100% { transform: none; } 3% { transform: scale(1.12, .82); } 7% { transform: translateY(-24%) scale(.94, 1.08); } 12% { transform: scale(1.1, .88); } }
+  @keyframes whirl { 0% { transform: none; } 20%, 100% { transform: rotate(360deg); } }
+  @keyframes roll { 0%, 22%, 100% { transform: none; } 6% { transform: translateX(-9%) rotate(-35deg); } 14% { transform: translateX(9%) rotate(35deg); } }
+  @keyframes nod { 0%, 20%, 100% { transform: none; } 4%, 12% { transform: rotate(-11deg); } 8%, 16% { transform: rotate(11deg); } }
+  @keyframes swim { 0%, 24%, 100% { transform: none; } 6% { transform: translate(-6%, -7%) rotate(-9deg); } 12% { transform: translate(0, 4%) skewX(7deg); } 18% { transform: translate(6%, -5%) rotate(8deg); } }
+  @keyframes swing { 0%, 24%, 100% { transform: none; } 5% { transform: rotate(18deg); } 11% { transform: rotate(-14deg); } 17% { transform: rotate(8deg); } }
+  @keyframes buzz { 0%, 14%, 100% { transform: none; } 2%, 6%, 10% { transform: translateX(-6%) rotate(-7deg); } 4%, 8%, 12% { transform: translateX(6%) rotate(7deg); } }
+  @keyframes dash { 0%, 18%, 100% { transform: none; } 4% { transform: translateX(-9%) skewX(9deg); } 10% { transform: translateX(15%) skewX(-14deg); } }
+  @keyframes leap { 0%, 20%, 100% { transform: none; } 4% { transform: translate(8%, 9%) rotate(12deg); } 10% { transform: translate(-7%, -20%) rotate(8deg); } 15% { transform: translate(-9%, 5%) rotate(-22deg); } }
+  @keyframes sprout { 0%, 20%, 100% { transform: none; } 4% { transform: scale(1.12, .74); } 9% { transform: scale(.92, 1.14); } 14% { transform: scale(1.04, .95); } }
+  @media (max-width: 480px) { .drawer .kit { grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr)); gap: 1.1rem .3rem; margin-left: 0; } .kit li { font-size: .7rem; } }
+  @media (min-width: 361px) and (max-width: 480px) { .drawer .kit { grid-template-columns: repeat(5, 1fr); } .kit li:last-child { grid-column: 3; } }
+  @media (prefers-reduced-motion: reduce) { .poke, .kit.up .poke { transform: none; transition: none; cursor: auto; } .kit.up .poke i[class] { animation: none; } }
   @media (prefers-reduced-motion: reduce) { .pal, .pal.up { transform: none; transition: none; cursor: auto; } .pal.up i { animation: none; } }
   @media (max-aspect-ratio: 23/20) {
     .drawer { --off: translateY(102%); inset: auto 0 0 0; width: 100%; height: auto; max-height: 80vh; max-height: 80svh; border-radius: 2rem 2rem 0 0; }
@@ -204,13 +231,29 @@
     </section>
     <section>
       <div class="top"><div><h3>What I build with</h3></div></div>
-      <dl>
-        <dt>Web</dt><dd>TypeScript, React, Next.js, Vue, Tailwind CSS, Shopify</dd>
-        <dt>Mobile</dt><dd>React Native, Expo, Flutter</dd>
-        <dt>Back end</dt><dd>Laravel, .NET, Express, Python</dd>
-        <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Supabase, Convex</dd>
-        <dt>AI</dt><dd>Claude, Codex, Pi</dd>
-      </dl>
+      <ul class="kit">
+        <li style="--i:0;--d:0.0;--x:0;--y:0"><span class="poke" aria-hidden="true"><i class="hop"></i></span>TypeScript</li>
+        <li style="--i:1;--d:2.3;--x:1;--y:0"><span class="poke" aria-hidden="true"><i class="whirl"></i></span>React</li>
+        <li style="--i:2;--d:4.6;--x:2;--y:0"><span class="poke" aria-hidden="true"><i class="roll"></i></span>Next.js</li>
+        <li style="--i:3;--d:0.9;--x:3;--y:0"><span class="poke" aria-hidden="true"><i class="nod"></i></span>Vue</li>
+        <li style="--i:4;--d:3.2;--x:4;--y:0"><span class="poke" aria-hidden="true"><i class="swim"></i></span>Tailwind CSS</li>
+        <li style="--i:5;--d:5.5;--x:5;--y:0"><span class="poke" aria-hidden="true"><i class="swing"></i></span>Shopify</li>
+        <li style="--i:6;--d:1.8;--x:6;--y:0"><span class="poke" aria-hidden="true"><i class="buzz"></i></span>React Native</li>
+        <li style="--i:7;--d:4.1;--x:0;--y:1"><span class="poke" aria-hidden="true"><i class="hop"></i></span>Expo</li>
+        <li style="--i:8;--d:0.4;--x:1;--y:1"><span class="poke" aria-hidden="true"><i class="swim"></i></span>Flutter</li>
+        <li style="--i:9;--d:2.7;--x:2;--y:1"><span class="poke" aria-hidden="true"><i class="nod"></i></span>Laravel</li>
+        <li style="--i:10;--d:5.0;--x:3;--y:1"><span class="poke" aria-hidden="true"><i class="hop"></i></span>.NET</li>
+        <li style="--i:11;--d:1.3;--x:4;--y:1"><span class="poke" aria-hidden="true"><i class="dash"></i></span>Express</li>
+        <li style="--i:12;--d:3.6;--x:5;--y:1"><span class="poke" aria-hidden="true"><i class="swim"></i></span>Python</li>
+        <li style="--i:13;--d:5.9;--x:6;--y:1"><span class="poke" aria-hidden="true"><i class="nod"></i></span>PostgreSQL</li>
+        <li style="--i:14;--d:2.2;--x:0;--y:2"><span class="poke" aria-hidden="true"><i class="leap"></i></span>MySQL</li>
+        <li style="--i:15;--d:4.5;--x:1;--y:2"><span class="poke" aria-hidden="true"><i class="sprout"></i></span>MongoDB</li>
+        <li style="--i:16;--d:0.8;--x:2;--y:2"><span class="poke" aria-hidden="true"><i class="buzz"></i></span>Supabase</li>
+        <li style="--i:17;--d:3.1;--x:3;--y:2"><span class="poke" aria-hidden="true"><i class="whirl"></i></span>Convex</li>
+        <li style="--i:18;--d:5.4;--x:4;--y:2"><span class="poke" aria-hidden="true"><i class="whirl"></i></span>Claude</li>
+        <li style="--i:19;--d:1.7;--x:5;--y:2"><span class="poke" aria-hidden="true"><i class="roll"></i></span>Codex</li>
+        <li style="--i:20;--d:4.0;--x:6;--y:2"><span class="poke" aria-hidden="true"><i class="hop"></i></span>Pi</li>
+      </ul>
     </section>
     <section>
       <div class="top"><div><h3>School</h3></div><span class="pal" style="--n:3" aria-hidden="true"><i></i></span></div>
