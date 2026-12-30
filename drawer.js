@@ -4,7 +4,10 @@
   const sheet = matchMedia('(max-aspect-ratio: 23/20)');
   let drag = null;
 
-  document.querySelector('.open').addEventListener('click', () => {
+  const open = document.querySelector('.open');
+  let tapped = false;
+  open.addEventListener('click', e => {
+    tapped = e.detail > 0;
     drawer.showModal();
     drawer.querySelector('.scroll').scrollTop = 0;
     const x = sheet.matches ? innerWidth / 2 : drawer.offsetWidth / 2;
@@ -13,6 +16,8 @@
   });
 
   drawer.querySelector('.close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('close', () => open.classList.toggle('quiet', tapped));
+  open.addEventListener('blur', () => { if (!drawer.open) open.classList.remove('quiet'); });
 
   drawer.addEventListener('click', e => {
     if (e.target !== drawer) return;

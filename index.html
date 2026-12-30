@@ -49,6 +49,7 @@
 
   .open { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .2em; }
   button:focus-visible { outline: 3px solid; outline-offset: 6px; }
+  .open.quiet:focus-visible { outline: none; }
   @media (hover: hover) { .open:hover { text-decoration-style: wavy; } }
 
   .drawer {
@@ -63,6 +64,7 @@
   .drawer::backdrop { background: transparent; }
   .drawer ::selection { background: #fff3da; color: #1f5c45; }
   .drawer header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--pad) var(--pad) 1.25rem; }
+  .drawer h2:focus { outline: none; }
   .drawer h2 { font-weight: 400; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1; letter-spacing: -.02em; }
   .close { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; color: inherit; background: none; border: 0; cursor: pointer; }
   .close svg { width: 1.5rem; height: 1.5rem; stroke: currentColor; stroke-width: 2.25; stroke-linecap: butt; transition: transform .15s ease-out; }
@@ -130,7 +132,7 @@
 </main>
 <dialog class="drawer" aria-labelledby="about">
   <header>
-    <h2 id="about">Who’s this guy?</h2>
+    <h2 id="about" tabindex="-1" autofocus>Who’s this guy?</h2>
     <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
   </header>
   <div class="scroll">
